@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07091a">
+  <meta name="color-scheme" content="dark light">
+  <title>How to edit · Nexia Virtual Desk</title>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("nexia-desk-theme");
+        t = t === "light" || t === "dark" ? t : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="fx" aria-hidden="true">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <div class="mesh"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Back to Nexia Virtual Desk">
+      <span class="logo"><span>N</span><i>+</i></span>
+      <span class="wordmark">
+        <strong>Nexia Virtual Desk</strong>
+        <small>Help · edit this desk in VS Code</small>
+      </span>
+    </a>
+    <div class="top-tools">
+      <a class="theme-btn" href="index.html">Back to desk</a>
+    </div>
+  </header>
+
+  <main class="help-wrap">
+    <section class="hero glass">
+      <div>
+        <p class="eyebrow">Local editing guide</p>
+        <h1>Change links and colours yourself.</h1>
+        <p class="hero-sub">Open this folder in VS Code. Edit one file for websites, another for colours. Save, then refresh the browser.</p>
+      </div>
+    </section>
+
+    <section class="help-grid">
+      <article class="panel glass">
+        <h3>1. Add or change websites</h3>
+        <p class="hint">File: <code>content.js</code></p>
+        <ol>
+          <li>In VS Code choose File &gt; Open Folder and select this Nexia Desk folder.</li>
+          <li>Open <code>content.js</code>.</li>
+          <li>Press Ctrl+F and search for the box name, for example <strong>UIDAI Aadhaar</strong>.</li>
+          <li>Inside that box’s <code>links</code> list, add a new item. Keep a comma after the previous item.</li>
+        </ol>
+        <pre>    {
+      "title": "Download E-Aadhaar",
+      "url": "https://myaadhaarbeta.uidai.gov.in/genericDownloadAadhaar/en"
+    }</pre>
+        <p class="hint">Only the title shows on the desk. The URL opens in a new tab. Always start URLs with https://</p>
+      </article>
+
+      <article class="panel glass">
+        <h3>2. Add a completely new box</h3>
+        <p class="hint">Still in <code>content.js</code></p>
+        <ol>
+          <li>Copy one complete object, from its opening <code>{</code> to its closing <code>},</code>.</li>
+          <li>Paste it between two existing boxes.</li>
+          <li>Change title, category, description, keywords, icon and links.</li>
+          <li>Save with Ctrl+S. Refresh the browser.</li>
+        </ol>
+        <p class="hint">Categories must be exactly one of: Education, Kerala Government, Central Government, Vehicle &amp; Transport, Tools, Others.</p>
+      </article>
+
+      <article class="panel glass">
+        <h3>3. Change background colours</h3>
+        <p class="hint">File: <code>style.css</code> — right at the top, inside <code>:root { }</code></p>
+        <p>Three colours drive the aurora, buttons and gradients. Change only these HEX values:</p>
+        <pre>:root {
+  --colour-1: #2C2CE4;   /* Blue  */
+  --colour-2: #1A7B93;   /* Teal  */
+  --colour-3: #A1356D;   /* Plum  */
+}</pre>
+        <div class="swatches">
+          <span class="swatch" style="background:#2C2CE4">1 Blue<br>#2C2CE4</span>
+          <span class="swatch" style="background:#1A7B93">2 Teal<br>#1A7B93</span>
+          <span class="swatch" style="background:#A1356D">3 Plum<br>#A1356D</span>
+        </div>
+        <p class="hint">Paste any new HEX you like, save, refresh. Do not remove the semicolons.</p>
+      </article>
+
+      <article class="panel glass">
+        <h3>4. Other useful files</h3>
+        <ul>
+          <li><code>index.html</code> — page layout. Usually leave this.</li>
+          <li><code>style.css</code> — look, light/dark, motion. Colours at the top.</li>
+          <li><code>script.js</code> — search, clock, WhatsApp, profile launcher. Usually leave this.</li>
+          <li><code>content.js</code> — all service boxes. Edit this often.</li>
+          <li><code>help.html</code> — this page.</li>
+        </ul>
+        <p class="hint">Theme switch is in the top bar of the main desk. Search: type, then click a category — search clears so the category works. Ctrl+K focuses search.</p>
+      </article>
+    </section>
+
+    <p class="help-back"><a class="cta pr" href="index.html">Return to Nexia Virtual Desk</a></p>
+  </main>
+</body>
+</html>

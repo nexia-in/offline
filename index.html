@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07091a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Nexia Virtual Desk — local quick-links workspace">
+  <title>Nexia Virtual Desk</title>
+  <style>
+    html, body { margin: 0; background: #07091a; color: #eef2ff; }
+    html[data-theme="light"], html[data-theme="light"] body { background: #e8edff; color: #12172a; }
+  </style>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("nexia-desk-theme");
+        t = t === "light" || t === "dark" ? t : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "light" ? "#e8edff" : "#07091a");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="fx" aria-hidden="true">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <div class="mesh"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="Nexia Virtual Desk home">
+      <span class="logo"><span>N</span><i>+</i></span>
+      <span class="wordmark">
+        <strong>Nexia Virtual Desk</strong>
+        <small>Olarikkara , tHRISSUR, kERALA</small>
+      </span>
+    </a>
+
+    <div class="omni">
+      <span class="omni-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+      </span>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Search PSC, Aadhaar, licence, results..." aria-label="Search all services">
+      <kbd>Ctrl K</kbd>
+      <button id="clearSearch" class="linkish" type="button" hidden>Clear</button>
+    </div>
+
+    <div class="top-tools">
+      <div class="clock">
+        <strong id="clockTime">--:--</strong>
+        <span id="clockDate">—</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode">
+        <span class="theme-icons" aria-hidden="true">
+          <svg class="ico-moon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 14.3A8.5 8.5 0 1 1 9.7 3 7 7 0 0 0 21 14.3z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </span>
+        <span class="theme-text">
+          <small>Theme</small>
+          <b id="themeToggleLabel">Dark</b>
+        </span>
+        <span class="theme-switch" aria-hidden="true"><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <p class="side-kicker">Workspace</p>
+      <nav class="side-nav" id="sideNav" aria-label="Categories"></nav>
+      <div class="side-tools">
+        <p class="side-kicker">Quick tools</p>
+        <button class="side-tool" type="button" data-tool="whatsapp"><span class="dot wa"></span>WhatsApp open</button>
+        <button class="side-tool" type="button" data-tool="profile"><span class="dot pr"></span>Profile launcher</button>
+        <a class="side-tool" href="help.html"><span class="dot ed"></span>How to edit</a>
+      </div>
+      <div class="side-foot">
+        <span class="pulse"></span>
+        Local desktop · offline ready
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero glass">
+        <div>
+          <p class="eyebrow" id="greeting">Good day</p>
+          <h1>WORKSPACE</h1>
+          <p class="hero-sub" id="sectionDescription">Every portal, certificate and customer tool on one widescreen desk.</p>
+          <p class="hero-ml"></p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <b id="resultCount">0</b>
+            <span>Services</span>
+          </div>
+          <div class="stat accent">
+            <b id="currentSection">Home</b>
+            <span>Now viewing</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="tabs" id="categoryChips" aria-label="Category filters"></div>
+
+      <div class="filter-bar glass">
+        <input id="categorySearchInput" type="search" autocomplete="off" placeholder="Filter this category..." aria-label="Filter selected category">
+        <span id="categorySearchHint">Showing every service</span>
+        <button id="clearCategorySearch" class="linkish" type="button" hidden>Reset</button>
+      </div>
+
+      <h2 class="board-title" id="sectionTitle">All services</h2>
+      <section id="linkGrid" class="board" aria-live="polite"></section>
+
+      <section id="emptyState" class="empty glass" hidden>
+        <h3>No match</h3>
+        <p>Try another word, or add a box in <code>content.js</code>.</p>
+        <button class="linkish" id="resetSearch" type="button">Clear search</button>
+      </section>
+
+      <section class="utils" id="utilitySection">
+        <article class="panel glass" id="whatsappPanel">
+          <header>
+            <span class="badge wa">WA</span>
+            <div>
+              <h3>WhatsApp open</h3>
+              <p>Number in. Chat out. You still press Send.</p>
+            </div>
+          </header>
+          <form id="whatsappForm">
+            <label for="phoneInput">Mobile number</label>
+            <input id="phoneInput" type="tel" placeholder="9876543210 or +971..." autocomplete="tel" required>
+            <label for="messageInput">Message <em>optional</em></label>
+            <textarea id="messageInput" rows="3" placeholder="Prefill text for WhatsApp"></textarea>
+            <p class="hint">10-digit Indian numbers get +91 automatically.</p>
+            <button class="cta wa" type="submit">Open WhatsApp</button>
+            <div class="form-message" id="whatsappFeedback" role="status"></div>
+          </form>
+        </article>
+
+        <article class="panel glass" id="profilePanel">
+          <header>
+            <span class="badge pr">@</span>
+            <div>
+              <h3>Profile launcher</h3>
+              <p>Handle or full URL.</p>
+            </div>
+          </header>
+          <form id="profileForm">
+            <label for="platformSelect">Platform</label>
+            <select id="platformSelect">
+              <option value="linkedin">LinkedIn</option>
+              <option value="facebook">Facebook</option>
+              <option value="instagram">Instagram</option>
+              <option value="x">X (Twitter)</option>
+              <option value="youtube">YouTube</option>
+              <option value="email">Email</option>
+              <option value="website">Website URL</option>
+            </select>
+            <label for="profileInput" id="profileInputLabel">Username or profile URL</label>
+            <input id="profileInput" type="text" placeholder="linkedin.com/in/username" required>
+            <p class="hint" id="profileHint">Paste a handle or the full profile URL.</p>
+            <button class="cta pr" type="submit">Open profile</button>
+            <div class="form-message" id="profileFeedback" role="status"></div>
+          </form>
+        </article>
+
+        <article class="panel glass edit-card">
+          <header>
+            <span class="badge ed">?</span>
+            <div>
+              <h3>Need to change this desk?</h3>
+              <p>Open the help page for links, colours and VS Code steps.</p>
+            </div>
+          </header>
+          <a class="cta pr" href="help.html">Open help.html</a>
+        </article>
+      </section>
+
+      <footer class="foot">
+        <span> Technical Wing · Nexia.in Olarikkara</span>
+        <span><a href="help.html">Help &amp; editing guide</a> · Local PC workspace · 2009–2026</span>
+      </footer>
+    </main>
+  </div>
+
+  <button class="menu-fab" id="menuToggle" type="button" aria-label="Open menu">Menu</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="content.js?v=5"></script>
+  <script src="script.js?v=5"></script>
+</body>
+</html>
